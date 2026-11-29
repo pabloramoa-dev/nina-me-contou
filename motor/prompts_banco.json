@@ -37917,7 +37917,7 @@
     },
     "a3c51d97497e7665ede519894cefaa1ad719118c773fabacbd8e82cfd17ee23d": {
       "titulo": "3 SINAIS DE QUE UM PEDIDO DE DESCULPAS PRECISA DE ATITUDE",
-      "id": "ep92026112215",
+      "id": "ep92026120812",
       "cenas": [
         {
           "scene": 0,
@@ -38021,11 +38021,11 @@
           "origem": "compilado"
         }
       ],
-      "arquivo": "episodios/ep92026112215.json"
+      "arquivo": "episodios/ep92026120812.json"
     },
     "f50c0b9ec1ede25c5f4151e32546a5fafc549c4d18e9f6e0f79eebf8ca1f0e63": {
       "titulo": "3 SINAIS DE QUE ESTÁ FALTANDO DIÁLOGO NUMA RELAÇÃO",
-      "id": "ep92026112312",
+      "id": "ep92026120815",
       "cenas": [
         {
           "scene": 0,
@@ -38129,7 +38129,7 @@
           "origem": "compilado"
         }
       ],
-      "arquivo": "episodios/ep92026112312.json"
+      "arquivo": "episodios/ep92026120815.json"
     },
     "acb683ed277ea68e79225927a9a1876c5048ffc3ba559595aefee5d6526d1379": {
       "titulo": "3 SINAIS DE QUE SUA OPINIÃO NÃO ESTÁ SENDO OUVIDA",
