@@ -15,6 +15,7 @@ import argparse
 import hashlib
 import json
 import re
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -79,6 +80,20 @@ def selecionar_mantidos(alvo: int, feitos: set[str], grupos: dict[str, list[Path
 
 def limpar(alvo: int = 8, simular: bool = False) -> dict:
     feitos = publicados()
+    limite = datetime.now(timezone.utc) - timedelta(days=7)
+    antigos = set()
+    recentes = set()
+    for item in json.loads(PUBLICADOS.read_text(encoding="utf-8")) if PUBLICADOS.exists() else []:
+        if item.get("ensaio") or not item.get("media_id"):
+            continue
+        try:
+            data = datetime.fromisoformat(item["quando"])
+            if data.tzinfo is None:
+                continue
+        except (ValueError, KeyError, TypeError):
+            continue
+        (antigos if data <= limite else recentes).add(str(item.get("id")))
+    antigos -= recentes
     grupos = arquivos_por_id()
     manter = selecionar_mantidos(alvo, feitos, grupos)
 
@@ -97,8 +112,15 @@ def limpar(alvo: int = 8, simular: bool = False) -> dict:
         if recibo.get("hash") != digest:
             manter.add(ep_id)
             continue
-        if ep_id in feitos or ep_id not in manter:
-            remover.extend(arquivos)
+        if ep_id in antigos:
+            for arquivo in arquivos:
+                if arquivo.suffix.lower() not in {".mp4", ".jpg", ".jpeg", ".png", ".webp"}:
+                    continue
+                if "-story" in arquivo.stem and ep_id + "-story" not in antigos:
+                    continue
+                remover.append(arquivo)
+        else:
+            manter.add(ep_id)
 
     bytes_total = sum(p.stat().st_size for p in remover if p.exists())
     if not simular:
@@ -106,7 +128,8 @@ def limpar(alvo: int = 8, simular: bool = False) -> dict:
             p.unlink(missing_ok=True)
 
     return {
-        "removidos": len(remover),
+        "removidos": 0 if simular else len(remover),
+        "elegiveis": [str(p.relative_to(RAIZ)) for p in remover],
         "bytes": bytes_total,
         "gb": round(bytes_total / 1_000_000_000, 3),
         "mantidos": sorted(manter),
