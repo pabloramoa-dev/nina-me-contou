@@ -38565,7 +38565,7 @@
     },
     "d7ec2ffa8ee94b1ed08514ea49e3df3f55fd16cc21148fb33c88e0d1039c44be": {
       "titulo": "3 SINAIS DE QUE UMA PESSOA SABE ESCUTAR",
-      "id": "ep92026112515",
+      "id": "ep92026121112",
       "cenas": [
         {
           "scene": 0,
@@ -38669,11 +38669,11 @@
           "origem": "compilado"
         }
       ],
-      "arquivo": "episodios/ep92026112515.json"
+      "arquivo": "episodios/ep92026121112.json"
     },
     "1aee898494a6ff51106fda6176559e317f71cdcc09dc517f1381c2d5b154b961": {
       "titulo": "3 SINAIS DE QUE UMA AMIZADE TE FAZ BEM",
-      "id": "ep92026112612",
+      "id": "ep92026121115",
       "cenas": [
         {
           "scene": 0,
@@ -38777,7 +38777,7 @@
           "origem": "compilado"
         }
       ],
-      "arquivo": "episodios/ep92026112612.json"
+      "arquivo": "episodios/ep92026121115.json"
     },
     "d732e7ab9977162310039d8b52e8626c09e0addbff9716c3753ce68d4a4eeee2": {
       "titulo": "O SEGREDO DOS QUINHENTOS REAIS",
