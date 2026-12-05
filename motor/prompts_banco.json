@@ -35865,7 +35865,7 @@
     },
     "02f9f6b3b58af6aeb3586c007657e46c0420962867aba433cf70df05722a0710": {
       "titulo": "3 SINAIS DE QUE UM MAL-ENTENDIDO ESTÁ CRESCENDO",
-      "id": "ep92026112815",
+      "id": "ep92026121412",
       "cenas": [
         {
           "scene": 0,
@@ -35969,11 +35969,11 @@
           "origem": "compilado"
         }
       ],
-      "arquivo": "episodios/ep92026112815.json"
+      "arquivo": "episodios/ep92026121412.json"
     },
     "08373c20a691a2435214aa75090fac45cf1e2cfaac9ec9b586347c4f70f4442f": {
       "titulo": "3 SINAIS DE QUE UMA AMIZADE MUDOU DE FASE",
-      "id": "ep92026112912",
+      "id": "ep92026121415",
       "cenas": [
         {
           "scene": 0,
@@ -36077,7 +36077,7 @@
           "origem": "compilado"
         }
       ],
-      "arquivo": "episodios/ep92026112912.json"
+      "arquivo": "episodios/ep92026121415.json"
     },
     "c9edc002c876d00f68d69b9f01ee5d5651fe21dc7eb163c7e3a507481b768f61": {
       "titulo": "3 SINAIS DE QUE UMA CRÍTICA PASSOU DO PONTO",
