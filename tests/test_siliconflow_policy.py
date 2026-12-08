@@ -73,6 +73,7 @@ class PoliticaInstagram(unittest.TestCase):
             with self.assertRaises(SiliconFlowObrigatoria):
                 validar_configuracao(cfg, {})
 
+    @patch.dict(os.environ, {"NINA_REQUIRE_SILICONFLOW": "1"})
     def test_publicador_bloqueia_metadados_antigos_ou_locais(self):
         with tempfile.TemporaryDirectory() as tmp:
             reels = Path(tmp)
@@ -106,6 +107,7 @@ class PoliticaInstagram(unittest.TestCase):
             self.assertEqual(validar_quadros(frames), 6)
             self.assertTrue(all((Path(tmp) / "public" / f["src"]).is_file() for f in frames))
 
+    @patch.dict(os.environ, {"NINA_REQUIRE_SILICONFLOW": "1"})
     def test_fila_nao_publica_reel_sem_validacao(self):
         meta = metadados()
         with tempfile.TemporaryDirectory() as tmp:
@@ -139,3 +141,16 @@ class PoliticaInstagram(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ProducaoGratuita(unittest.TestCase):
+    """SiliconFlow desligada (08/12): a fila volta a aceitar o MP4 local."""
+
+    @patch.dict(os.environ, {"NINA_REQUIRE_SILICONFLOW": "0"})
+    def test_sem_exigencia_aceita_mp4_existente(self):
+        with tempfile.TemporaryDirectory() as d:
+            reels = Path(d)
+            self.assertFalse(validar_arquivo_publicacao(reels, "ep200"))
+            (reels / "ep200.mp4").write_bytes(b"mp4")
+            self.assertTrue(validar_arquivo_publicacao(reels, "ep200"))
+

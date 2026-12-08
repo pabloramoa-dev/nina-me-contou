@@ -150,13 +150,12 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          SILICONFLOW_API_KEY: ${{ secrets.SILICONFLOW_API_KEY }}
-          NINA_ALLOW_PAID_IMAGE_API: "1"
-          NINA_REQUIRE_SILICONFLOW: "1"
+          # Produção gratuita (SiliconFlow desligada em 08/12): ilustrações locais.
+          NINA_ALLOW_PAID_IMAGE_API: "0"
+          NINA_REQUIRE_SILICONFLOW: "0"
           NINA_REQUIRE_STORED_PROMPTS: "0"
-          NINA_REQUIRE_AI_STORYBOARD: "1"
-          NINA_USE_AI_STORYBOARD: "1"
-          NINA_STORYBOARD_PROVIDER: "siliconflow"
+          NINA_REQUIRE_AI_STORYBOARD: "0"
+          NINA_USE_AI_STORYBOARD: "0"
           NINA_MOTOR: "hyperframes"
           NINA_FINAL_COMPOSITOR: "remotion"
           NINA_MAX_DUR: "180"

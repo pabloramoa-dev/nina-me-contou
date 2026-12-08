@@ -96,6 +96,10 @@ def validar_metadados(meta: dict) -> None:
 
 
 def validar_arquivo_publicacao(reels: Path, ep_id: str) -> bool:
+    # Com a SiliconFlow desligada (produção gratuita com ilustrações locais),
+    # a fila aceita o MP4 como antes de 01/11; a exigência só vale se ligada.
+    if not obrigatoria():
+        return (Path(reels) / f"{ep_id}.mp4").exists()
     caminho = Path(reels) / f"{ep_id}-render.json"
     try:
         validar_metadados(json.loads(caminho.read_text(encoding="utf-8")))
