@@ -646,7 +646,11 @@
   },
   "ep92026111112": {
     "hash": "47c86e0e2b09c6ded08ebded85fedc43f443fdf5b898bf3146f0668cae8e5af2",
-    "status": "sending_video",
-    "tentativas_incertas": 0
+    "status": "video_sent",
+    "tentativas_incertas": 0,
+    "telegram_message_id": 182,
+    "file_id": "BQACAgEAAxkDAAO2axxk91KTYLp2GgJzbKePCyeTXhUAAosJAAI9quFEvWAXTbh-Dxo9BA",
+    "file_size": 7140375,
+    "comprimido": false
   }
 }
