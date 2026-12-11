@@ -1090,5 +1090,18 @@
   "media_id": "17966050002218755",
   "quando": "2026-11-11T22:39-03:00",
   "ensaio": false
+ },
+ {
+  "id": "ep187",
+  "media_id": "18119273138035831",
+  "quando": "2026-12-11T10:56-03:00",
+  "ensaio": false,
+  "horario": "manha"
+ },
+ {
+  "id": "ep187-story",
+  "media_id": "17995740705119216",
+  "quando": "2026-12-11T10:57-03:00",
+  "ensaio": false
  }
 ]
