@@ -496,7 +496,7 @@
   },
   "ep187": {
     "hash": "a638aadb576e0c8b906564dd3471b0cae5517c979d4c9ad2bb05254659d525e4",
-    "status": "video_sent",
+    "status": "sending_description",
     "tentativas_incertas": 0,
     "telegram_message_id": 180,
     "file_id": "BQACAgEAAxkDAAO0axxk7sYiJYYFx_NUbeyor6Z46-cAAooJAAI9quFEFmkfho9lIaw9BA",
