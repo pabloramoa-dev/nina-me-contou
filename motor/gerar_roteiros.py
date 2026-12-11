@@ -256,7 +256,7 @@ def _beats_parte2(seq: int, a: str, b: str, c: str, objeto: str, arte: str,
          "arte": ["manchete_v", "O QUE VOCÊ FARIA?"], "destaque": ["você"]},
     ]
 
-def gerar_um(n: int, seq: int) -> dict:
+def gerar_um(n: int, seq: int, partes: bool = False):
     a = NOMES[(seq * 3) % 16]  # mantém a narradora da história no feminino
     b = NOMES[(seq * 5 + 7) % len(NOMES)]
     c = NOMES[(seq * 7 + 13) % len(NOMES)]
@@ -299,8 +299,12 @@ def gerar_um(n: int, seq: int) -> dict:
         ),
         "gerado_automaticamente": True, "serie_anual": seq + 1,
     }
-    from ganchos import aplicar_gancho
-    from episodio_unico import consolidar
+    try:
+        from ganchos import aplicar_gancho
+        from episodio_unico import consolidar
+    except ModuleNotFoundError:  # chamado como pacote (tools/carrossel_diario.py)
+        from motor.ganchos import aplicar_gancho
+        from motor.episodio_unico import consolidar
     # O par existe só internamente para estruturar a história completa.
     desfechos = (
         f"{a} decidiu não aceitar explicações incompletas: pediu os documentos e estabeleceu limites claros antes de retomar qualquer acordo com {b}.",
@@ -309,6 +313,8 @@ def gerar_um(n: int, seq: int) -> dict:
         f"{a} tomou sua decisão: suspendeu os planos em conjunto com {b} até que a história inteira fosse esclarecida.",
     )
     p2["batidas"][-3] = {"fala": desfechos[seq % len(desfechos)], "expr": "neutra", "arte": ["conversa"], "destaque": ["decidiu"]}
+    if partes:  # carrossel diário usa as duas metades antes da consolidação
+        return aplicar_gancho(p1), aplicar_gancho(p2)
     return consolidar(aplicar_gancho(p1), aplicar_gancho(p2))
 
 def abastecer(alvo: int) -> dict:

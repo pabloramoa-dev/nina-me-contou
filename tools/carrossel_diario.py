@@ -50,7 +50,7 @@ def historia(dia:date):
     else:
         # Reserva de histórias independente: não consome a fila de Reels.
         from motor.gerar_roteiros import gerar_um
-        p1,p2=gerar_um(10000+idade,2000+idade)
+        p1,p2=gerar_um(10000+idade,2000+idade,partes=True)
         b1,b2=p1["batidas"],p2["batidas"]
         textos=[
             ("Nina me contou...",b1[0]["fala"],"question"),

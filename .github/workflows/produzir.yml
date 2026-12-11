@@ -203,7 +203,7 @@ jobs:
           import shutil
           from pathlib import Path
           from src.fila import assinatura, ja_publicado
-          from motor.siliconflow_policy import validar_metadados
+          from motor.siliconflow_policy import obrigatoria, validar_metadados
           origem = Path("entrega_nina")
           destino = Path("reels")
           destino.mkdir(exist_ok=True)
@@ -220,12 +220,13 @@ jobs:
               if ja_publicado(ep_id) or hashfile.read_text().strip() != assinatura(ep_id):
                   print(f"Ignorando {ep_id}: publicado ou versão anterior")
                   continue
-              validar_metadados(json.loads(render.read_text(encoding="utf-8")))
+              if obrigatoria():  # SiliconFlow desligada desde 08/12: produção gratuita
+                  validar_metadados(json.loads(render.read_text(encoding="utf-8")))
               for arq in origem.iterdir():
                   if arq.is_file() and (arq.name.startswith(ep_id + ".") or arq.name.startswith(ep_id + "-")):
                       shutil.copy2(arq, destino / arq.name)
               gravados.append(ep_id)
-          print("Episódios SiliconFlow preparados:", gravados)
+          print("Episódios preparados:", gravados)
           PY
             git add reels/
             if git diff --cached --quiet; then
