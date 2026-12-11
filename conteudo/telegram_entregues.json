@@ -636,7 +636,11 @@
   },
   "ep112": {
     "hash": "fe2b9df20d73833641e67d22970d24da90ce33050f0e94264a93d58e1ad58334",
-    "status": "sending_video",
-    "tentativas_incertas": 0
+    "status": "video_sent",
+    "tentativas_incertas": 0,
+    "telegram_message_id": 178,
+    "file_id": "BQACAgEAAxkDAAOyaxv-n69C4RgjsSgzy_-5AwXcRGIAAiAJAAI9quFEkHlN-oMzdJ49BA",
+    "file_size": 39939262,
+    "comprimido": false
   }
 }
