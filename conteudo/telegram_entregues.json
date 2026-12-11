@@ -633,5 +633,10 @@
     "comprimido": false,
     "description_message_id": 134,
     "entregue_em": "2026-11-10T00:50:38Z"
+  },
+  "ep112": {
+    "hash": "fe2b9df20d73833641e67d22970d24da90ce33050f0e94264a93d58e1ad58334",
+    "status": "sending_video",
+    "tentativas_incertas": 0
   }
 }
