@@ -133,7 +133,9 @@ class DeliveryTests(unittest.TestCase):
         unico.write_bytes(self.video.read_bytes())
         (self.root / 'episodios/ep201.json').write_text(json.dumps({
             'titulo': 'Sem imagens', 'parte': 'unica'}))
-        with patch.object(tg, 'diagnostico', return_value=None), \
+        # Só vale com a exigência ligada (desligada desde 08/12: produção gratuita).
+        with patch.dict(os.environ, {'NINA_REQUIRE_SILICONFLOW': '1'}), \
+             patch.object(tg, 'diagnostico', return_value=None), \
              patch.object(tg, 'http_telegram') as api, \
              patch.object(sys, 'argv', ['telegram_nina', '--video-dir', str(self.video_dir), '--only-unicos']):
             self.assertEqual(tg.main(), 0)
