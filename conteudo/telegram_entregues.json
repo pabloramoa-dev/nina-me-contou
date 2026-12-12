@@ -686,11 +686,12 @@
   },
   "ep138": {
     "hash": "24a0a9816cacb7db8c2082f83b3644ef37fb306cac904952b5cc24fed1d9d4ab",
-    "status": "sending_description",
-    "tentativas_incertas": 0,
+    "status": "complete",
     "telegram_message_id": 197,
     "file_id": "BQACAgEAAxkDAAPFax0JX-0CS3s5YJUxDDmSxs-L4ZMAAlgIAAI9qulE64OEwpmfKb49BA",
     "file_size": 16495283,
-    "comprimido": false
+    "comprimido": false,
+    "description_message_id": 198,
+    "entregue_em": "2026-12-12T08:44:19Z"
   }
 }
