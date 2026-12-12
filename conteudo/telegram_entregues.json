@@ -606,7 +606,7 @@
   },
   "ep135": {
     "hash": "3982a69b8ad56bbfb269f3d2c7b73cff3938cf79b0a8c37cf66d1503ecfd5e19",
-    "status": "video_sent",
+    "status": "sending_description",
     "tentativas_incertas": 0,
     "telegram_message_id": 191,
     "file_id": "BQACAgEAAxkDAAO_ax0JP38xVhSdfqqi_Zw4wqCfZoYAAlUIAAI9qulEhWLQ1X6n2YM9BA",
