@@ -605,14 +605,9 @@
     "entregue_em": "2026-11-09T02:22:18Z"
   },
   "ep135": {
-    "hash": "b64eab3b97489149e501ed50ca8670fd6739e256507ad15786ec5398ca32f3c9",
-    "status": "complete",
-    "telegram_message_id": 129,
-    "file_id": "BQACAgEAAxkDAAOBavEuYNuUBhfsWkRyVNj5kiWUShUAApoIAAJ0GolHt750KMvv0E89BA",
-    "file_size": 29744327,
-    "comprimido": false,
-    "description_message_id": 130,
-    "entregue_em": "2026-11-09T02:22:28Z"
+    "hash": "3982a69b8ad56bbfb269f3d2c7b73cff3938cf79b0a8c37cf66d1503ecfd5e19",
+    "status": "sending_video",
+    "tentativas_incertas": 0
   },
   "ep136": {
     "hash": "eafbdd0f778551a38d62d7060f25eb299afa06c2193558fe8da0493a1baeccab",
