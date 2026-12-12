@@ -616,8 +616,12 @@
   },
   "ep136": {
     "hash": "49e90fdd3f5652c43af4bc6b01805bd514da8bd1bd98940557faef1fc043bae2",
-    "status": "sending_video",
-    "tentativas_incertas": 0
+    "status": "video_sent",
+    "tentativas_incertas": 0,
+    "telegram_message_id": 193,
+    "file_id": "BQACAgEAAxkDAAPBax0JSnrlPqAiT_By2nOc10g1TKIAAlYIAAI9qulELEmusK7vARs9BA",
+    "file_size": 18189121,
+    "comprimido": false
   },
   "ep137": {
     "hash": "057c2faac5f4bb6ea1ff72b5add21c529412ab2077b366b876f7fdacd1ff53cd",
