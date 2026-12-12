@@ -696,7 +696,7 @@
   },
   "ep92026111312": {
     "hash": "10c154280031912c4016933f6a2b2066c089ea30cb27159f4d14056aa5aa92d7",
-    "status": "video_sent",
+    "status": "sending_description",
     "tentativas_incertas": 0,
     "telegram_message_id": 199,
     "file_id": "BQACAgEAAxkDAAPHax0JaGhoop1qRVCv0lZPuspg2OIAAlkIAAI9qulEsSnjRvuHFrs9BA",
