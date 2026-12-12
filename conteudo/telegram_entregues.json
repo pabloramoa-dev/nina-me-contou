@@ -686,7 +686,7 @@
   },
   "ep138": {
     "hash": "24a0a9816cacb7db8c2082f83b3644ef37fb306cac904952b5cc24fed1d9d4ab",
-    "status": "video_sent",
+    "status": "sending_description",
     "tentativas_incertas": 0,
     "telegram_message_id": 197,
     "file_id": "BQACAgEAAxkDAAPFax0JX-0CS3s5YJUxDDmSxs-L4ZMAAlgIAAI9qulE64OEwpmfKb49BA",
