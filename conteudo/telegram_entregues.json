@@ -626,12 +626,13 @@
   },
   "ep137": {
     "hash": "e8bbf40f9666d6e95a11ef028618d415254eefab8c87dab95013341cfd9241cf",
-    "status": "sending_description",
-    "tentativas_incertas": 0,
+    "status": "complete",
     "telegram_message_id": 195,
     "file_id": "BQACAgEAAxkDAAPDax0JVV2ZBuFLgOIcdq--HkIOLQUAAlcIAAI9qulEBvRL8QGRBTw9BA",
     "file_size": 16982974,
-    "comprimido": false
+    "comprimido": false,
+    "description_message_id": 196,
+    "entregue_em": "2026-12-12T08:44:09Z"
   },
   "ep112": {
     "hash": "fe2b9df20d73833641e67d22970d24da90ce33050f0e94264a93d58e1ad58334",
