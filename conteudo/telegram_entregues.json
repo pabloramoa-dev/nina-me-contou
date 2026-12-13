@@ -703,5 +703,10 @@
     "comprimido": false,
     "description_message_id": 200,
     "entregue_em": "2026-12-12T08:44:29Z"
+  },
+  "ep92026111315": {
+    "hash": "19c618aac67d14da7e877466e2a3120c1bb21c106d0069a10ab679b6dec17de9",
+    "status": "sending_video",
+    "tentativas_incertas": 0
   }
 }
