@@ -37809,7 +37809,7 @@
     },
     "f9aa958787a190d6c9b7211301e1bd78b27a0627074ab7b41328c3addb14ef1a": {
       "titulo": "3 SINAIS DE QUE UMA AMIZADE É RECÍPROCA",
-      "id": "ep92026120715",
+      "id": "ep92026122312",
       "cenas": [
         {
           "scene": 0,
@@ -37913,11 +37913,11 @@
           "origem": "compilado"
         }
       ],
-      "arquivo": "episodios/ep92026120715.json"
+      "arquivo": "episodios/ep92026122312.json"
     },
     "a3c51d97497e7665ede519894cefaa1ad719118c773fabacbd8e82cfd17ee23d": {
       "titulo": "3 SINAIS DE QUE UM PEDIDO DE DESCULPAS PRECISA DE ATITUDE",
-      "id": "ep92026120812",
+      "id": "ep92026122315",
       "cenas": [
         {
           "scene": 0,
@@ -38021,7 +38021,7 @@
           "origem": "compilado"
         }
       ],
-      "arquivo": "episodios/ep92026120812.json"
+      "arquivo": "episodios/ep92026122315.json"
     },
     "f50c0b9ec1ede25c5f4151e32546a5fafc549c4d18e9f6e0f79eebf8ca1f0e63": {
       "titulo": "3 SINAIS DE QUE ESTÁ FALTANDO DIÁLOGO NUMA RELAÇÃO",
