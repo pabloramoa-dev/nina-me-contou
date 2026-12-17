@@ -472,5 +472,10 @@
     "status": "published",
     "created_at": "2026-12-17T17:56:04.054525+00:00",
     "media_id": "17893553343623447"
+  },
+  "carrossel-20261217": {
+    "container_id": "18140868982787127",
+    "status": "unknown",
+    "created_at": "2026-12-17T18:48:29.981771+00:00"
   }
 }
