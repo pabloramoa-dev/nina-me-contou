@@ -746,7 +746,11 @@
   },
   "ep92026111515": {
     "hash": "887534107cef85512f1e717602345774f68f2a0c2ed746438aa04cd17c6a1954",
-    "status": "sending_video",
-    "tentativas_incertas": 0
+    "status": "video_sent",
+    "tentativas_incertas": 0,
+    "telegram_message_id": 220,
+    "file_id": "BQACAgEAAxkDAAPcayRNr2oQW88XrTw0s1w2FqosChAAAgUIAALkIClFp9xP66-F0UQ9BA",
+    "file_size": 7218841,
+    "comprimido": false
   }
 }
