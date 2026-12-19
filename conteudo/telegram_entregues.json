@@ -796,11 +796,12 @@
   },
   "ep92026111812": {
     "hash": "2052652e6576ecda067ef83ddd26a73c328f0a18b8a2f222909df4854da4a1ad",
-    "status": "sending_description",
-    "tentativas_incertas": 1,
+    "status": "complete",
     "telegram_message_id": 233,
     "file_id": "BQACAgEAAxkDAAPpaycCYYSTJsZO7LSWseNjm1dG1JcAAgMMAAIaRThFtVSve-I6o709BA",
     "file_size": 7072863,
-    "comprimido": false
+    "comprimido": false,
+    "description_message_id": 234,
+    "entregue_em": "2026-12-19T22:17:10Z"
   }
 }
