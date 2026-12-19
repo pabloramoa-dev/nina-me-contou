@@ -1173,5 +1173,12 @@
   "quando": "2026-12-19T13:59-03:00",
   "ensaio": false,
   "horario": "almoco"
+ },
+ {
+  "id": "ep92026111612",
+  "media_id": "18134066038845369",
+  "quando": "2026-12-19T15:18-03:00",
+  "ensaio": false,
+  "horario": "tarde"
  }
 ]
