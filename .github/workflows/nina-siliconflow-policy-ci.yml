@@ -13,6 +13,7 @@ on:
       - 'src/fila.py'
       - 'src/publicar.py'
       - 'tests/test_siliconflow_policy.py'
+      - 'tests/test_nina_cinema2d.py'
       - '.github/workflows/produzir.yml'
       - '.github/workflows/nina-siliconflow-policy-ci.yml'
   push:
@@ -23,6 +24,7 @@ on:
       - 'motor/visual_images.py'
       - 'src/fila.py'
       - 'tests/test_siliconflow_policy.py'
+      - 'tests/test_nina_cinema2d.py'
       - '.github/workflows/nina-siliconflow-policy-ci.yml'
 permissions:
   contents: read

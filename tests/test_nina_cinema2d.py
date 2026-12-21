@@ -92,7 +92,7 @@ class NinaCinema2D(unittest.TestCase):
         import os
         with tempfile.TemporaryDirectory() as folder:
             with patch.dict(os.environ, {"NINA_STORY_STYLE":"cinematic_2d",
-                                          "NINA_ALLOW_PAID_IMAGE_API":"0"}):
+                                          "NINA_ALLOW_PAID_IMAGE_API":"0","NINA_REQUIRE_STORED_PROMPTS":"0"}):
                 with patch.object(V.requests,"post",side_effect=AssertionError("rede proibida")) as req:
                     images,report=V.preparar(self.ep,self.segs,Path(folder)/"assets",Path(folder)/"out")
                     req.assert_not_called()
@@ -104,7 +104,7 @@ class NinaCinema2D(unittest.TestCase):
     def test_estilo_antigo_e_conservado(self):
         import os
         scene={"scene":0,"text":"Um bilhete"}
-        with patch.dict(os.environ,{"NINA_STORY_STYLE":"classic","NINA_ALLOW_PAID_IMAGE_API":"0"}):
+        with patch.dict(os.environ,{"NINA_STORY_STYLE":"classic","NINA_ALLOW_PAID_IMAGE_API":"0","NINA_REQUIRE_STORED_PROMPTS":"0"}):
             with tempfile.TemporaryDirectory() as folder:
                 ep={"titulo":"Um bilhete","batidas":[{"fala":"uma carta"}]*4}
                 seg=[{"ini":i*2,"fim":i*2+2} for i in range(4)]

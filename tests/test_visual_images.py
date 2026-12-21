@@ -52,7 +52,8 @@ def test_cache_invalidation_and_partial_failure(tmp_path):
     assert len(calls)==1
     ep['batidas'][0]['fala']='Uma história nova com outro objeto.'
     calls.clear();V.preparar(ep,segs,assets,tmp_path,generator=generate)
-    assert len(calls)==9
+    # Apenas a cena alterada e a cena cuja geração falhou precisam refazer.
+    assert len(calls)==2 and failed_prompt[0] in calls
 
 def test_missing_key_fallback_is_recorded(tmp_path,monkeypatch):
     monkeypatch.delenv('OPENAI_API_KEY',raising=False)
