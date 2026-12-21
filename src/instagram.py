@@ -70,7 +70,7 @@ class Publicador:
             "media_type": "REELS",
             "video_url": url_video,
             "caption": legenda,
-            "share_to_feed": "true",
+            "share_to_feed": "true", "is_ai_generated": "true",
             "access_token": self.cfg.ig_token,
         }
         if url_capa:
@@ -116,7 +116,7 @@ class Publicador:
         r = self._request("POST",
             f"{self.cfg.base_conta}/media",
             data={
-                "media_type": "CAROUSEL",
+                "media_type": "CAROUSEL", "is_ai_generated": "true",
                 "children": ",".join(filhos),
                 "caption": legenda,
                 "access_token": self.cfg.ig_token,
