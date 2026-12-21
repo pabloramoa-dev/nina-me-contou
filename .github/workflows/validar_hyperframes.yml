@@ -71,6 +71,8 @@ jobs:
       - name: Gerar vídeo, capa e Story com Kokoro sem publicar
         env:
           OPENAI_API_KEY: ''
+          NINA_REQUIRE_STORED_PROMPTS: '0' # fixture sintética, sem publicação nem cobrança
+          NINA_ALLOW_PAID_IMAGE_API: '0'
           NINA_AUTO_VISUAL_IMAGES: '0'
           NINA_FOTOS: '0'
           NINA_DIRECAO: '1'
