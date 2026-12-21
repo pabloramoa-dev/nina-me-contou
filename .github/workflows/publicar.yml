@@ -5,6 +5,7 @@ on:
   # Tentativas extras recuperam horarios perdidos; o ledger impede duplicatas.
   # Horarios abaixo em UTC; os comentarios indicam Brasilia (UTC-3).
   schedule:
+    - cron: "0 12,15,18 * * *"     # alvos 09h, 12h e 15h BRT
     - cron: "7,37 12,15,18 * * *"  # 09:07/09:37, 12:07/12:37, 15:07/15:37 BRT
     - cron: "7 14,17,19,21,23 * * *"  # 11:07, 14:07, 16:07, 18:07, 20:07 BRT
     - cron: "37 2 * * *"             # 23:37 BRT (ultima tentativa do dia)
