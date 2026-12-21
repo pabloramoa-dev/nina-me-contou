@@ -21,7 +21,8 @@ def png(*args):
 
 def test_plan_covers_every_beat_once_and_matches_voice():
     ep,segs=episode();scenes=V.planejar(ep,segs)
-    assert 4<=len(scenes)<=8
+    assert 4<=len(scenes)<=10
+    assert len(scenes)==min(len(ep['batidas']),V.config(ep)['target_images'])
     assert [i for s in scenes for i in s['beats']]==list(range(9))
     assert scenes[0]['start']==0 and scenes[-1]['end']==36
     assert scenes[0]['beats']==[0] and scenes[-1]['beats']==[8]
@@ -42,20 +43,20 @@ def test_cache_invalidation_and_partial_failure(tmp_path):
         return png()
     assets=tmp_path/'assets'
     images,report=V.preparar(ep,segs,assets,tmp_path,generator=generate)
-    assert report['ready']==6 and report['fallbacks']==0
+    assert report['ready']==9 and report['fallbacks']==0
     assert report['scenes'][1]['mode']=='story_frame_image' and report['scenes'][1]['status']=='local_fallback'
     assert all((assets/name).exists() for name in images.values())
     calls.clear();V.preparar(ep,segs,assets,tmp_path,generator=generate)
     assert len(calls)==1
     ep['batidas'][0]['fala']='Uma história nova com outro objeto.'
     calls.clear();V.preparar(ep,segs,assets,tmp_path,generator=generate)
-    assert len(calls)==6
+    assert len(calls)==9
 
 def test_missing_key_fallback_is_recorded(tmp_path,monkeypatch):
     monkeypatch.delenv('OPENAI_API_KEY',raising=False)
     monkeypatch.setenv('NINA_ALLOW_PAID_IMAGE_API','0')
     ep,segs=episode();images,report=V.preparar(ep,segs,tmp_path/'assets',tmp_path)
-    assert images and report['ready']==6 and report['fallbacks']==0
+    assert images and report['ready']==9 and report['fallbacks']==0
     assert all(s['status']=='local_fallback' and s['fallback_reason']=='paid_image_api_disabled' for s in report['scenes'])
 
 @pytest.mark.parametrize('visual',['v3','v4'])
@@ -78,7 +79,7 @@ def test_disabled_no_requests_and_text_mode(tmp_path):
     assert 'story_frame_text' in (tmp_path/'index.html').read_text()
 
 def test_invalid_bounds_and_corrupt_image():
-    with pytest.raises(ValueError):V.config({'visual_images':{'min_images':9}})
+    with pytest.raises(ValueError):V.config({'visual_images':{'min_images':11}})
     with pytest.raises(Exception):V.validar_imagem(b'not a png')
 
 def test_approved_assets_are_not_reported_as_generated(tmp_path):

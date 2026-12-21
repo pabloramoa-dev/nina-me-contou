@@ -21,6 +21,9 @@ jobs:
             /.github/
             /assets/
             /motor/
+            /episodios/
+            /avulsos/
+            /conteudo/
             /src/
             /tests/
             /tools/
@@ -47,6 +50,9 @@ jobs:
             /.github/
             /assets/
             /motor/
+            /episodios/
+            /avulsos/
+            /conteudo/
             /src/
             /tests/
             /tools/

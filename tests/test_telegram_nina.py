@@ -2,6 +2,7 @@ import hashlib
 import importlib.util
 import json
 import os
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import subprocess
 import sys
@@ -150,13 +151,25 @@ class DeliveryTests(unittest.TestCase):
         with patch.dict(os.environ, {'TELEGRAM_BOT_TOKEN_NINA': ''}):
             self.assertEqual(self.run_delivery(), 1)
     def test_cleanup_requires_matching_complete_receipt(self):
-        with patch.object(cleanup, 'RAIZ', self.root), patch.object(cleanup, 'REELS', self.video_dir), patch.object(cleanup, 'publicados', return_value={'ep045-p1'}):
+        self.receipts.parent.mkdir(parents=True)
+        ledger = self.receipts.parent / 'publicados.json'
+        def confirmed(days, paired=True):
+            ids = ['ep045-p1', 'ep045-p2'] if paired else ['ep045-p1']
+            ledger.write_text(json.dumps([{'id': ident, 'media_id': 'confirmed', 'quando': (datetime.now(timezone.utc)-timedelta(days=days)).isoformat()} for ident in ids]))
+        confirmed(8)
+        with patch.object(cleanup, 'RAIZ', self.root), patch.object(cleanup, 'REELS', self.video_dir), patch.object(cleanup, 'PUBLICADOS', ledger):
             self.assertEqual(cleanup.limpar()['removidos'], 0)
-            self.receipts.parent.mkdir(parents=True)
             self.receipts.write_text(json.dumps({'ep045-p1': {'hash': 'wrong', 'status': 'complete'}}))
             self.assertEqual(cleanup.limpar()['removidos'], 0)
             digest = hashlib.sha256(self.video.read_bytes()).hexdigest()
             self.receipts.write_text(json.dumps({'ep045-p1': {'hash': digest, 'status': 'complete'}}))
+            confirmed(6)
+            self.assertEqual(cleanup.limpar()['removidos'], 0)
+            confirmed(8, paired=False)
+            self.assertEqual(cleanup.limpar()['removidos'], 0)
+            confirmed(8)
+            self.assertEqual(cleanup.limpar(simular=True)['removidos'], 0)
+            self.assertTrue(self.video.exists())
             self.assertEqual(cleanup.limpar()['removidos'], 1)
 
 if __name__ == '__main__':

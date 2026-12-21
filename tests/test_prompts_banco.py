@@ -25,8 +25,11 @@ def prepared(path):
 
 def test_acervo_completo_e_prompts_validos(monkeypatch):
     monkeypatch.setenv('NINA_REQUIRE_STORED_PROMPTS', '1')
-    files = sorted((ROOT/'episodios').glob('*.json')) + sorted((ROOT/'avulsos').glob('*.json'))
-    assert len(files) == 372
+    # O banco legado cresce e a produção gratuita também tem roteiros sem banco.
+    bank = json.loads(B.BANCO.read_text(encoding='utf-8'))['roteiros']
+    files = sorted({ROOT / item['arquivo'] for item in bank.values()})
+    assert len(files) == len(bank) and len(files) >= 372
+    assert all(path.is_file() for path in files)
     for path in files:
         ep = prepared(path)
         item = B.carregar(ep)
