@@ -1,0 +1,60 @@
+name: Limpeza segura de artefatos da Nina
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/limpeza-artefatos-confirmados.yml'
+  schedule:
+    - cron: '50 8 * * *'
+  workflow_dispatch:
+    inputs:
+      simular:
+        description: 'Somente relatório, sem excluir'
+        default: true
+        type: boolean
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: nina-limpeza-artefatos-confirmados
+  cancel-in-progress: false
+jobs:
+  limpar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular }}
+        with:
+          script: |
+            const {owner, repo} = context.repo;
+            const dry = process.env.SIMULAR === 'true';
+            const cutoff = Date.now() - 72 * 3600 * 1000;
+            const {data: branch} = await github.rest.repos.getBranch({owner, repo, branch: 'main'});
+            const sha = branch.commit.sha;
+            const {data: ledger} = await github.rest.repos.getContent({owner, repo, path:'conteudo/publicados.json', ref:sha});
+            const ids = new Set(JSON.parse(Buffer.from(ledger.content, 'base64').toString('utf8'))
+              .filter(r => !r.ensaio && !r.dry_run && r.media_id).map(r=>r.id));
+            const {data: tree} = await github.rest.git.getTree({owner, repo, tree_sha:sha, recursive:'1'});
+            if (tree.truncated) throw new Error('Árvore incompleta; nenhuma exclusão autorizada.');
+            const files = new Set(tree.tree.filter(x=>x.type==='blob').map(x=>x.path));
+            const artifacts = await github.paginate(github.rest.actions.listArtifactsForRepo, {owner, repo, per_page:100});
+            const eligible = [];
+            for (const a of artifacts) {
+              const match = /^reel-(ep\d{3,}(?:-p[12])?)$/.exec(a.name);
+              if (!match || a.expired || !(Date.parse(a.created_at) < cutoff)) continue;
+              const ep = match[1], runId = a.workflow_run?.id;
+              if (!ids.has(ep) || !files.has('reels/'+ep+'.mp4') || !runId) continue;
+              const {data: run} = await github.rest.actions.getWorkflowRun({owner, repo, run_id:runId});
+              if (run.conclusion !== 'success' || run.head_branch !== 'main' || run.path !== '.github/workflows/produzir.yml') continue;
+              const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun,{owner,repo,run_id:runId,per_page:100});
+              if (jobs.some(j=>j.name==='gravar' && j.conclusion==='success' && j.steps?.some(s=>s.name==='Gravar no repositório sem conflito com publicações simultâneas' && s.conclusion==='success'))) eligible.push(a);
+            }
+            core.info(JSON.stringify({simulacao:dry,elegiveis:eligible.map(x=>({id:x.id,nome:x.name,bytes:x.size_in_bytes})),bytes:eligible.reduce((a,x)=>a+x.size_in_bytes,0)}));
+            let removed=0;
+            if (!dry) for(const a of eligible) {
+              try { await github.rest.actions.deleteArtifact({owner,repo,artifact_id:a.id}); removed++; }
+              catch(e) { if(e.status!==404) throw e; }
+            }
+            await core.summary.addHeading('Limpeza de artefatos da Nina').addRaw('Simulação: '+dry+' | Elegíveis: '+eligible.length+' | Excluídos: '+removed).write();
