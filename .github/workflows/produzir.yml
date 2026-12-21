@@ -164,7 +164,7 @@ jobs:
         with:
           name: reel-${{ steps.r.outputs.id }}
           path: saida_reels/
-          retention-days: 7
+          retention-days: 3
 
   gravar:
     needs: renderizar

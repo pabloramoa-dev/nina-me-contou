@@ -76,7 +76,7 @@ jobs:
         with:
           name: nina-ep187-siliconflow
           path: saida_reels/
-          retention-days: 7
+          retention-days: 3
       - name: Guardar EP187 na fila original de Reels
         run: |
           mkdir -p reels

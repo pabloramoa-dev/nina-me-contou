@@ -70,7 +70,7 @@ jobs:
         if: always()
         with:
           name: nina-siliconflow-piloto
-          retention-days: 7
+          retention-days: 3
           path: |
             saida/nina-siliconflow-piloto-20261101/*.mp4
             saida/nina-siliconflow-piloto-20261101/*.json

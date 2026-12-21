@@ -83,4 +83,4 @@ jobs:
             saida/nina-remotion-producao-smoke/nina-remotion-producao-smoke.mp4
             saida/nina-remotion-producao-smoke/render.json
             saida/nina-remotion-producao-smoke/qualidade.json
-          retention-days: 5
+          retention-days: 3
