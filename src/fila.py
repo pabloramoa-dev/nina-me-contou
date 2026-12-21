@@ -61,9 +61,13 @@ def desatualizado(ep_id: str) -> bool:
     if not validar_arquivo_publicacao(config.REELS, ep_id):
         return True
     h = config.REELS / f"{ep_id}.hash"
-    if h.exists():
-        return h.read_text().strip() != assinatura(ep_id)
-    return ep_id not in ids_publicados()
+    if h.exists() and h.read_text().strip() != assinatura(ep_id):
+        return True
+    if not h.exists() and ep_id not in ids_publicados():
+        return True
+    # Um render fora da duração não pode bloquear toda a fila. Mantém o
+    # arquivo e o roteiro, mas volta a marcar o episódio para renderização.
+    return not duracao_valida(ep_id)
 
 
 def pronto(ep_id: str) -> bool:
@@ -97,6 +101,19 @@ def duracao(caminho) -> float:
     return float(out.strip())
 
 
+def limites_duracao(ep: dict) -> tuple[float, float]:
+    return (15.0, 59.9) if ep.get("formato") == "lista_3_sinais" else (config.DURACAO_MIN_S, config.DURACAO_MAX_S)
+
+
+def duracao_valida(ep_id: str) -> bool:
+    try:
+        minimo, maximo = limites_duracao(carregar_ep(ep_id))
+        segundos = duracao(config.REELS / f"{ep_id}.mp4")
+        return minimo <= segundos <= maximo
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        return False
+
+
 def lint() -> dict:
     problemas = []
     for n in episodios():
@@ -120,7 +137,7 @@ def lint() -> dict:
         mp4 = config.REELS / f"{ep_id}.mp4"
         if mp4.exists():
             d = duracao(mp4)
-            minimo, maximo = (15.0, 59.9) if curto else (config.DURACAO_MIN_S, config.DURACAO_MAX_S)
+            minimo, maximo = limites_duracao(ep)
             if not minimo <= d <= maximo:
                 problemas.append(f"{ep_id}: duração {d:.1f}s fora da faixa {minimo}-{maximo}s")
     prontos = completos_prontos()

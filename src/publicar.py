@@ -45,11 +45,12 @@ def main() -> int:
     video = f"{cfg.raw_base_url}/reels/{ep_id}.mp4"
     capa = f"{cfg.raw_base_url}/reels/{ep_id}-capa.jpg"
     legenda = ep["legenda_post"]
+    segundos = fila.duracao(config.REELS / f"{ep_id}.mp4")
     rel = {"horario": config.HORARIOS[a.horario], "id": ep_id, "titulo": ep["titulo"],
            "parte": ep.get("parte", "unica"), "video": video, "capa": capa, "story": com_story,
-           "duracao": round(fila.duracao(config.REELS / f"{ep_id}.mp4"), 1)}
-    limite = (15.0, 59.9) if ep.get("formato") == "lista_3_sinais" else (config.DURACAO_MIN_S, config.DURACAO_MAX_S)
-    if not limite[0] <= rel["duracao"] <= limite[1]:
+           "duracao": round(segundos, 1)}
+    limite = fila.limites_duracao(ep)
+    if not limite[0] <= segundos <= limite[1]:
         raise RuntimeError("Video fora do limite de duracao permitido para o formato")
 
     if cfg.dry_run or not cfg.publicar_ativo:

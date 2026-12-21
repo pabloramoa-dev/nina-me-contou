@@ -98,6 +98,8 @@ jobs:
       - id: l
         run: |
           pip install -q requests pillow
+          command -v ffprobe >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python -m unittest discover -s tests -p test_duracao_fila.py -v
           LIM="${{ inputs.limite || '8' }}"
           python motor/pendentes.py --rel --alvo-prontos 8 --limite "$LIM" > /tmp/p.txt
           cat /tmp/p.txt
