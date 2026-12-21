@@ -112,7 +112,7 @@ def limpar(alvo: int = 8, simular: bool = False) -> dict:
         if recibo.get("hash") != digest:
             manter.add(ep_id)
             continue
-        pair = re.fullmatch(r'(ep\\d{3,})-p[12]', ep_id)
+        pair = re.fullmatch(r'(ep\d{3,})-p[12]', ep_id)
         if pair and not all(pair.group(1) + '-p' + n in antigos for n in ('1', '2')):
             manter.add(ep_id)
             continue

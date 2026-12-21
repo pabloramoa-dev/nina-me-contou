@@ -36,10 +36,12 @@ def test_short_script_split_preserves_all_spoken_words():
     assert len(ep['batidas'])==1
 
 def test_cache_invalidation_and_partial_failure(tmp_path):
-    ep,segs=episode();calls=[]
+    ep,segs=episode();calls=[];failed_prompt=[]
     def generate(prompt,cfg):
         calls.append(prompt)
-        if 'CENA ATUAL 2/' in prompt:raise V.ImageFailure('image_http_500')
+        if len(calls)==2 and not failed_prompt:
+            failed_prompt.append(prompt)
+        if prompt in failed_prompt:raise V.ImageFailure('image_http_500')
         return png()
     assets=tmp_path/'assets'
     images,report=V.preparar(ep,segs,assets,tmp_path,generator=generate)

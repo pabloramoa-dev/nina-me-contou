@@ -49,6 +49,7 @@ def test_queue_signature_includes_visual_version(tmp_path,monkeypatch):
     ep,_=fixture();epdir=tmp_path/'episodios';epdir.mkdir();reels=tmp_path/'reels';reels.mkdir()
     (epdir/'ep007-p2.json').write_text(json.dumps(ep))
     monkeypatch.setattr(fila.config,'EPISODIOS',epdir);monkeypatch.setattr(fila.config,'REELS',reels)
+    monkeypatch.setattr(fila,'duracao_valida',lambda _id: True)
     monkeypatch.setenv('NINA_MOTOR','manim');old=fila.assinatura('ep007-p2')
     (reels/'ep007-p2.mp4').write_bytes(b'mp4');(reels/'ep007-p2.hash').write_text(old)
     assert not fila.desatualizado('ep007-p2')

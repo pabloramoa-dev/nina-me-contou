@@ -117,7 +117,7 @@ class PoliticaInstagram(unittest.TestCase):
             (reels / "ep113-capa.jpg").write_bytes(b"capa teste")
             with patch.object(fila.config, "REELS", reels), patch.object(
                 fila, "assinatura", return_value="hash-valido"
-            ):
+            ), patch.object(fila, "duracao_valida", return_value=True):
                 self.assertFalse(fila.pronto("ep113"))
                 (reels / "ep113-render.json").write_text(
                     json.dumps(meta), encoding="utf-8")
