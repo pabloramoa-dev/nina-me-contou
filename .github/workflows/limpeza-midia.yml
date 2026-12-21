@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       aplicar:
-        description: 'Excluir somente MP4s confirmados há sete dias'
+        description: 'Excluir somente MP4s confirmados há cinco dias'
         type: boolean
         default: false
 permissions:
@@ -40,5 +40,5 @@ jobs:
           git diff --cached --quiet && exit 0
           git config user.name "nina-bot"
           git config user.email "actions@github.com"
-          git commit -m "limpeza: MP4s publicados e confirmados há sete dias [skip ci]"
+          git commit -m "limpeza: MP4s publicados e confirmados há cinco dias [skip ci]"
           git push origin HEAD:main

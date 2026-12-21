@@ -38,7 +38,7 @@ def candidato(d, repo, agora):
         published = data_publicacao(d)
     except (ValueError, TypeError, KeyError, AttributeError):
         return None
-    if published > agora - timedelta(days=7):
+    if published >= agora - timedelta(days=5):
         return None
     return path, published
 

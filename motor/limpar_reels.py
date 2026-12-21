@@ -80,49 +80,76 @@ def selecionar_mantidos(alvo: int, feitos: set[str], grupos: dict[str, list[Path
 
 def limpar(alvo: int = 8, simular: bool = False) -> dict:
     feitos = publicados()
-    limite = datetime.now(timezone.utc) - timedelta(days=7)
-    antigos = set()
-    recentes = set()
-    for item in json.loads(PUBLICADOS.read_text(encoding="utf-8")) if PUBLICADOS.exists() else []:
-        if item.get("ensaio") or not item.get("media_id"):
-            continue
-        try:
-            data = datetime.fromisoformat(item["quando"])
-            if data.tzinfo is None:
+    agora = datetime.now(timezone.utc)
+    def antigos_ha(dias: int) -> set[str]:
+        limite = agora - timedelta(days=dias)
+        antigos, recentes = set(), set()
+        for item in json.loads(PUBLICADOS.read_text(encoding="utf-8")) if PUBLICADOS.exists() else []:
+            if item.get("ensaio") or not item.get("media_id"):
                 continue
-        except (ValueError, KeyError, TypeError):
-            continue
-        (antigos if data <= limite else recentes).add(str(item.get("id")))
-    antigos -= recentes
+            try:
+                data = datetime.fromisoformat(item["quando"])
+                if data.tzinfo is None:
+                    continue
+            except (ValueError, KeyError, TypeError):
+                continue
+            (antigos if data < limite else recentes).add(str(item.get("id")))
+        return antigos - recentes
+
+    antigos_mp4, antigos_img = antigos_ha(5), antigos_ha(7)
     grupos = arquivos_por_id()
     manter = selecionar_mantidos(alvo, feitos, grupos)
-
     recibos_path = RAIZ / "conteudo" / "telegram_entregues.json"
     recibos = json.loads(recibos_path.read_text(encoding="utf-8")) if recibos_path.exists() else {}
     remover: list[Path] = []
+
+    def digest(p: Path) -> str:
+        with p.open("rb") as stream:
+            return hashlib.file_digest(stream, "sha256").hexdigest()
+
     for ep_id, arquivos in grupos.items():
         video = REELS / f"{ep_id}.mp4"
+        story = REELS / f"{ep_id}-story.mp4"
+        prova_path = REELS / f"{ep_id}.limpeza.json"
         recibo = recibos.get(ep_id, {})
         completo = recibo.get("status") == "complete" or ("status" not in recibo and recibo.get("telegram_message_id"))
-        if not completo or not video.exists():
+        if not completo or not recibo.get("hash"):
             manter.add(ep_id)
             continue
-        with video.open("rb") as stream:
-            digest = hashlib.file_digest(stream, "sha256").hexdigest()
-        if recibo.get("hash") != digest:
+        source = video if video.is_file() else story
+        confirmado = source.is_file() and not source.is_symlink() and digest(source) == recibo["hash"]
+        try:
+            prova = json.loads(prova_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            prova = {}
+        if prova.get("video_sha256") != recibo["hash"]:
+            prova = {}
+        if not confirmado and (video.exists() or not prova):
             manter.add(ep_id)
             continue
-        pair = re.fullmatch(r'(ep\d{3,})-p[12]', ep_id)
-        if pair and not all(pair.group(1) + '-p' + n in antigos for n in ('1', '2')):
-            manter.add(ep_id)
-            continue
-        if ep_id in antigos:
-            for arquivo in arquivos:
-                if arquivo.suffix.lower() not in {".mp4", ".jpg", ".jpeg", ".png", ".webp"}:
+
+        def elegivel(antigos: set[str]) -> bool:
+            pair = re.fullmatch(r'(ep\d{3,})-p[12]', ep_id)
+            return ep_id in antigos and (not pair or all(pair.group(1) + '-p' + n in antigos for n in ('1', '2')))
+
+        imagens = [p for p in arquivos if not p.is_symlink() and p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}]
+        # A prova preserva a associação entre cada imagem e a versão confirmada
+        # quando o MP4 sai dois dias antes das imagens.
+        if confirmado and video.is_file() and elegivel(antigos_mp4):
+            prova = {"video_sha256": recibo["hash"], "imagens": {p.name: digest(p) for p in imagens}}
+            if not simular:
+                prova_path.write_text(json.dumps(prova, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            remover.append(video)
+        if confirmado and elegivel(antigos_mp4) and ep_id + "-story" in antigos_mp4 and story.is_file() and not story.is_symlink() and digest(story) == recibo["hash"]:
+            remover.append(story)
+        if elegivel(antigos_img):
+            for arquivo in imagens:
+                if "-story" in arquivo.stem and ep_id + "-story" not in antigos_img:
                     continue
-                if "-story" in arquivo.stem and ep_id + "-story" not in antigos:
-                    continue
-                remover.append(arquivo)
+                dados = arquivo.read_bytes()
+                git_hash = hashlib.sha1(b"blob " + str(len(dados)).encode() + b"\0" + dados).hexdigest()
+                if (video.is_file() and confirmado) or prova.get("imagens", {}).get(arquivo.name) == digest(arquivo) or (confirmado and prova.get("imagens_git", {}).get(arquivo.name) == git_hash):
+                    remover.append(arquivo)
         else:
             manter.add(ep_id)
 
