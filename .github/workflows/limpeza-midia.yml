@@ -1,58 +1,44 @@
-name: Auditoria de mídia entregue ao Metricool (sem exclusão)
-
+name: Limpeza de MP4s avulsos com publicação confirmada
 on:
-  push:
-    branches: [main]
-    paths:
-      - "conteudo/tiktok_metricool/**.json"
-      - ".github/workflows/limpeza-midia.yml"
   schedule:
     - cron: "40 7 * * *"
   workflow_dispatch:
-
+    inputs:
+      aplicar:
+        description: 'Excluir somente MP4s confirmados há sete dias'
+        type: boolean
+        default: false
 permissions:
-  contents: read
-
+  contents: write
 concurrency:
   group: nina-limpeza-midia
   cancel-in-progress: false
-
 jobs:
   limpar:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
           filter: blob:none
           sparse-checkout: |
-            .github/workflows/limpeza-midia.yml
             conteudo/tiktok_metricool
+            tools/limpar_avulsos_confirmados.py
           sparse-checkout-cone-mode: false
-
-      - name: Identificar episódios já entregues ao Metricool
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Simular
+        run: python tools/limpar_avulsos_confirmados.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Aplicar a política aprovada
+        if: github.event_name == 'schedule' || inputs.aplicar
         run: |
-          python3 - <<'PY' > /tmp/episodios.txt
-          import glob, json
-          from datetime import datetime, timezone, timedelta
-          limite = datetime.now(timezone.utc) - timedelta(days=7)
-          for arq in glob.glob("conteudo/tiktok_metricool/*.json"):
-              try:
-                  d = json.load(open(arq, encoding="utf-8"))
-                  quando = datetime.fromisoformat(d["date"])
-                  if quando.tzinfo is None:
-                      continue
-                  if d.get("mediaUrl") and quando.astimezone(timezone.utc) <= limite:
-                      ep = d.get("episode")
-                      if ep:
-                          print(ep)
-              except Exception:
-                  pass
-          PY
-          echo "Episódios entregues há pelo menos sete dias (publicação ainda precisa ser confirmada):"
-          cat /tmp/episodios.txt || true
-
-      - name: Preservar mídias sem comprovante da publicação
-        run: |
-          echo "O agendamento/entrega ao Metricool não comprova publicação."
-          echo "Nenhum arquivo removido; use somente a limpeza por recibo confirmado."
+          python tools/limpar_avulsos_confirmados.py --aplicar | tee -a "$GITHUB_STEP_SUMMARY"
+          git diff --cached --quiet && exit 0
+          git config user.name "nina-bot"
+          git config user.email "actions@github.com"
+          git commit -m "limpeza: MP4s publicados e confirmados há sete dias [skip ci]"
+          git push origin HEAD:main
