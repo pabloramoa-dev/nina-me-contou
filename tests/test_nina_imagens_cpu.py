@@ -30,7 +30,7 @@ class NinaImagensGratis(unittest.TestCase):
         }
         segmentos = [{"ini": 4*i, "fim": 4*(i+1)} for i in range(4)]
         with tempfile.TemporaryDirectory() as temp:
-            with patch.dict(os.environ, {"OPENAI_API_KEY": "test-key", "NINA_ALLOW_PAID_IMAGE_API": "0"}):
+            with patch.dict(os.environ, {"OPENAI_API_KEY": "test-key", "NINA_ALLOW_PAID_IMAGE_API": "0", "NINA_REQUIRE_STORED_PROMPTS": "0"}):
                 with patch.object(V.requests, "post", side_effect=AssertionError("rede proibida")) as post:
                     mapping, report = V.preparar(ep, segmentos, Path(temp)/"imagens", Path(temp)/"render")
                     post.assert_not_called()
