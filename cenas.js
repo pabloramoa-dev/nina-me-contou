@@ -1,7 +1,7 @@
 
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { smooth, clamp } from '../../engine/nucleo.js';
+import { smooth, clamp } from './engine.js';
 
 export function criarTema(E) {
   const {mundo:M,tempos:T,elenco:P}=E, scenes=T.cenas;
