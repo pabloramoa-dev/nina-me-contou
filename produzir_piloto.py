@@ -51,12 +51,31 @@ s=s.replace("cx.fillText(uf, 64, 70)", "cx.fillText('', 64, 70)")
 rig.write_text(s)
 page=ENGINE/'engine/pagina.js';s=page.read_text()
 s=s.replace('const cidade = criarCidade(mundo.scene, { cenario: roteiro.cenario });','const cidade = {};')
+# The weather engine initializes cloud meshes at the world origin, directly
+# in front of the narrative camera, until its weather update is called.
+s=s.replace('const nuvens = criarNuvens(mundo.scene);', 'const nuvens = criarNuvens(mundo.scene); nuvens.grupo.visible = false;')
+s=s.replace('const chuva = criarChuva(mundo.scene);', 'const chuva = criarChuva(mundo.scene); chuva.mesh.visible = false; chuva.resp.visible = false;')
+s=s.replace('mundo.renderer.compile(mundo.scene, mundo.camera);', 'mundo.renderer.compile(mundo.scene, mundo.camera); mundo.renderer.shadowMap.enabled = false;')
+assert 'nuvens.grupo.visible = false' in s and 'chuva.mesh.visible = false' in s
 page.write_text(s)
 args=[sys.executable,ENGINE/'tools/renderizar.py','--tema','nina','--tempos',OUT/'tempos.json',
       '--roteiro',OUT/'roteiro.yaml','--handle','ninamecontou','--escala','.67','--fps',str(fps)]
 sample_times=','.join(str(round((s['t0']+s['t1'])/2,2)) for s in scenes)
 run(*args,'--amostras',sample_times,'--pasta',OUT/'quadros')
-run(*args,'--saida',OUT/'video_mudo.mp4','--workers','2')
+# Fail early on occluded, gray, empty or otherwise blank sample frames.
+from PIL import Image
+samples=sorted((OUT/'quadros').glob('q_*.jpg'))
+assert len(samples)==len(scenes), 'Missing preview frames'
+for sample in samples:
+    im=Image.open(sample).convert('RGB')
+    im=im.crop((80,400,1000,1300)).resize((160,160))
+    pixels=np.array(im,dtype=np.float32)
+    chroma=(pixels.max(axis=2)-pixels.min(axis=2))
+    colorful=float(np.mean(chroma>20))
+    contrast=float(np.std(pixels.mean(axis=2)))
+    print(f'[visual QA] {sample.name}: color={colorful:.3f}, contrast={contrast:.1f}',flush=True)
+    assert colorful>.045 and contrast>9, f'Scene blank or obscured: {sample.name}'
+run(*args,'--saida',OUT/'video_mudo.mp4','--workers','2','--passo','2')
 run('ffmpeg','-y','-v','error','-i',OUT/'video_mudo.mp4','-i',OUT/'narracao.wav',
     '-af','loudnorm=I=-16:TP=-1.5:LRA=11','-c:v','copy','-c:a','aac','-b:a','192k',
     '-shortest','-movflags','+faststart',OUT/'NINA_PILOTO_3D.mp4')
