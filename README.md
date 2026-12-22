@@ -1,7 +1,5 @@
-# Nina Me Contou — piloto 3D isolado
+# Estúdio Narrativo 3D — Nina Me Contou
 
-Branch de experiência, sem publicação e sem alterações em main. Não mesclar esta branch: contém apenas o piloto, intencionalmente separado do projeto de produção.
+Motor autônomo, sem checkout de qualquer pipeline meteorológico. Three.js (WebGL software), personagens com rig articulado e limites de pose, Kokoro ONNX, Rhubarb (fonético, fallback amplitude), FFmpeg, validação visual de cada cena e cada frame representativo do MP4. O workflow usa somente runner padrão GitHub Actions e entrega prévias antes do vídeo final. Renderiza 15 quadros 3D por segundo e codifica em 30 fps/1080x1920; roteiro/cenas ainda específicos do episódio. Nenhuma etapa de publicação, nenhum token de rede social. Não mesclar a branch de experimento em main.
 
-Trecho do episódio 1, O Personal das Seis, com a voz Kokoro pf_dora a 0,94 e personagens construídos com o rig do motor de alertas do Previsão SC. Nina preserva cabelo ruivo, blusa verde, sardas e brincos dourados. Cinco cenas: varanda, saída de Diego, notificação, academia fechada e pergunta da Nina.
-
-O workflow renderiza no GitHub Actions e entrega MP4 vertical e imagens de revisão em artifact. Não lê credenciais nem chama publicação. A conversão da história em cenas é específica deste piloto; não é animação automática de histórias arbitrárias.
+Referências: https://github.com/mrdoob/three.js , https://github.com/thewh1teagle/kokoro-onnx , https://github.com/DanielSWolf/rhubarb-lip-sync , https://github.com/FFmpeg/FFmpeg .

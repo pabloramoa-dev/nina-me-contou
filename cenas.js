@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { smooth, clamp } from '../../engine/nucleo.js';
+import { smooth, clamp } from './engine.js';
 
-// Narrative staging built on SC's character rig and deterministic renderer.
+// Narrative staging using the self-contained Story Studio rig.
 export function criarTema(E) {
   const {mundo:M,tempos:T,elenco:P}=E, scenes=T.cenas;
   const groups=[];

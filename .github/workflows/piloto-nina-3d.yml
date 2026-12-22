@@ -1,4 +1,4 @@
-name: Nina - piloto narrativo 3D isolado
+name: Nina - motor narrativo 3D independente
 on:
   push:
     branches: [piloto/nina-3d-20261222]
@@ -11,14 +11,12 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
+    env:
+      OMP_NUM_THREADS: '2'
+      RHUBARB_BIN: /tmp/rhubarb/Rhubarb-Lip-Sync-1.13.0-Linux/rhubarb
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: pabloramoa-dev/previsao-sc
-          ref: d2e698184da60a2be44a244f99c5554fab5bc333
-          path: sc
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -27,28 +25,39 @@ jobs:
           node-version: '22'
       - uses: actions/cache@v4
         with:
-          path: ~/.cache/previsao_kokoro
-          key: kokoro-v1.0
-      - name: Dependências de voz e render
+          path: ~/.cache/story-kokoro
+          key: story-kokoro-v1.0
+      - name: Dependências livres locais
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg espeak-ng
-          pip install numpy pyyaml pillow playwright kokoro-onnx soundfile
+          sudo apt-get install -y -qq ffmpeg espeak-ng fonts-dejavu-core
+          pip install numpy pillow playwright kokoro-onnx soundfile
           python -m playwright install --with-deps chromium
-          npm ci --prefix sc/meteorologia-3d-engine --no-audit --no-fund
-      - name: Produzir piloto sem publicação
-        env:
-          OMP_NUM_THREADS: '2'
-          EDU3D_SEM_AA: '1'
-        run: python produzir_piloto.py
+          npm install --no-audit --no-fund
+          mkdir -p /tmp/rhubarb
+          if curl -fLsS --retry 2 -o /tmp/rhubarb.zip https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.13.0/Rhubarb-Lip-Sync-1.13.0-Linux.zip; then unzip -q /tmp/rhubarb.zip -d /tmp/rhubarb; fi
+          python -m py_compile produzir_piloto.py
+          node --check engine.js
+          node --check cenas.js
+      - name: Voz e roteiro
+        run: python produzir_piloto.py prepare
+      - name: Validar todas as cenas
+        run: python produzir_piloto.py preview
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: nina-piloto-3d
+          name: nina-previa-visual
           path: |
-            output/NINA_PILOTO_3D.mp4
             output/CENAS_PILOTO.jpg
             output/quadros/*.jpg
+          retention-days: 5
+      - name: Renderizar MP4 somente após validação
+        run: python produzir_piloto.py render
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nina-motor-independente-mp4
+          path: |
+            output/NINA_PILOTO_3D_MOTOR_NOVO.mp4
             output/RELATORIO.json
-            output/LEGENDA.txt
-          retention-days: 3
+            output/CENAS_PILOTO.jpg
+          if-no-files-found: error
+          retention-days: 5
