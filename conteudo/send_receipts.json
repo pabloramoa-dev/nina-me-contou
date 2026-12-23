@@ -562,5 +562,10 @@
     "status": "published",
     "created_at": "2026-12-23T18:23:49.872957+00:00",
     "media_id": "18141149371790242"
+  },
+  "carrossel-20261223": {
+    "container_id": "18142036423787127",
+    "status": "unknown",
+    "created_at": "2026-12-23T19:51:38.625092+00:00"
   }
 }
