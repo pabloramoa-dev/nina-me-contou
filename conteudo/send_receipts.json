@@ -577,7 +577,8 @@
   },
   "carrossel-20261224": {
     "container_id": "18142238752787127",
-    "status": "unknown",
-    "created_at": "2026-12-24T19:49:36.010264+00:00"
+    "status": "published",
+    "created_at": "2026-12-24T19:49:36.010264+00:00",
+    "media_id": "18003944253026607"
   }
 }
