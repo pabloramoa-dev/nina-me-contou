@@ -1215,5 +1215,12 @@
   "quando": "2026-12-24T15:01-03:00",
   "ensaio": false,
   "horario": "tarde"
+ },
+ {
+  "id": "ep92026111912",
+  "media_id": "18123412291997749",
+  "quando": "2026-12-25T15:03-03:00",
+  "ensaio": false,
+  "horario": "tarde"
  }
 ]
