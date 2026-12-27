@@ -1119,10 +1119,122 @@
         "comments": 0,
         "shares_per_1000_reached": 0.0
       }
+    },
+    {
+      "media_id": "18096868724228761",
+      "window": "24h",
+      "age_hours": 25.07,
+      "collected_at": "2026-12-27T19:51:45.282790+00:00",
+      "metrics": {
+        "reach": 113,
+        "shares": 0,
+        "saved": 0,
+        "likes": 2,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0
+      }
+    },
+    {
+      "media_id": "18116472881358009",
+      "window": "24h",
+      "age_hours": 25.34,
+      "collected_at": "2026-12-27T19:51:45.282790+00:00",
+      "metrics": {
+        "reach": 0,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares_per_1000_reached": null
+      }
+    },
+    {
+      "media_id": "18443155429148683",
+      "window": "24h",
+      "age_hours": 26.77,
+      "collected_at": "2026-12-27T19:51:45.282790+00:00",
+      "metrics": {
+        "reach": 133,
+        "shares": 0,
+        "saved": 0,
+        "likes": 3,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0
+      }
+    },
+    {
+      "media_id": "18124450948968165",
+      "window": "24h",
+      "age_hours": 48.26,
+      "collected_at": "2026-12-27T19:51:45.282790+00:00",
+      "metrics": {
+        "reach": 0,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares_per_1000_reached": null
+      }
+    },
+    {
+      "media_id": "18110629529196629",
+      "window": "24h",
+      "age_hours": 48.37,
+      "collected_at": "2026-12-27T19:51:45.282790+00:00",
+      "metrics": {
+        "reach": 142,
+        "shares": 0,
+        "saved": 0,
+        "likes": 6,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0
+      }
+    },
+    {
+      "media_id": "18003944253026607",
+      "window": "72h",
+      "age_hours": 72.04,
+      "collected_at": "2026-12-27T19:51:45.282790+00:00",
+      "metrics": {
+        "reach": 0,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares_per_1000_reached": null
+      }
+    },
+    {
+      "media_id": "17904810888610608",
+      "window": "72h",
+      "age_hours": 73.83,
+      "collected_at": "2026-12-27T19:51:45.282790+00:00",
+      "metrics": {
+        "reach": 122,
+        "shares": 0,
+        "saved": 0,
+        "likes": 4,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0
+      }
+    },
+    {
+      "media_id": "18108357077029068",
+      "window": "72h",
+      "age_hours": 96.0,
+      "collected_at": "2026-12-27T19:51:45.282790+00:00",
+      "metrics": {
+        "reach": 0,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares_per_1000_reached": null
+      }
     }
   ],
   "status": "ok",
   "errors": [],
-  "updated_at": "2026-12-26T19:28:00.018806+00:00",
+  "updated_at": "2026-12-27T19:51:45.282790+00:00",
   "account": "ninamecontou"
 }
