@@ -10,8 +10,8 @@ on:
     workflows: ['Produzir episódios']
     types: [completed]
     branches: [main]
-  schedule:
-    - cron: '22 * * * *'
+  # PAUSADO 2026-12-28: schedule:
+  # PAUSADO 2026-12-28: - cron: '22 * * * *'
   workflow_dispatch:
     inputs:
       limite:

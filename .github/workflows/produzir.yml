@@ -11,8 +11,8 @@ on:
   push:
     branches: [main]
     paths: ["episodios/**", "motor/**", "src/fila.py", "video/**", ".github/actions/setup-hyperframes/**", ".github/workflows/produzir.yml", "requirements-estudio.txt"]
-  schedule:
-    - cron: "40 4,10,16,22 * * *"    # Repor estoque e repetir renders pendentes ao longo do dia
+  # PAUSADO 2026-12-28: schedule:
+  # PAUSADO 2026-12-28: - cron: "40 4,10,16,22 * * *"    # Repor estoque e repetir renders pendentes ao longo do dia
   workflow_dispatch:
     inputs:
       limite:

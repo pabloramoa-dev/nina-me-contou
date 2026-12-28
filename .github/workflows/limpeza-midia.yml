@@ -1,7 +1,7 @@
 name: Limpeza de MP4s avulsos com publicação confirmada
 on:
-  schedule:
-    - cron: "40 7 * * *"
+  # PAUSADO 2026-12-28: schedule:
+  # PAUSADO 2026-12-28: - cron: "40 7 * * *"
   workflow_dispatch:
     inputs:
       aplicar:

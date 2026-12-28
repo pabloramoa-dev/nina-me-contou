@@ -4,8 +4,8 @@ name: Vigia da fila
 # Os roteiros agora são gerados automaticamente; aviso significa que a produção/render precisa ser conferida.
 
 on:
-  schedule:
-    - cron: "30 9 * * *"    # 06:30 Brasília (antes da 1ª postagem)
+  # PAUSADO 2026-12-28: schedule:
+  # PAUSADO 2026-12-28: - cron: "30 9 * * *"    # 06:30 Brasília (antes da 1ª postagem)
   workflow_dispatch:
 
 permissions:

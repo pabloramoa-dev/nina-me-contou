@@ -1,8 +1,8 @@
 name: Nina - Carrossel diário
 
 on:
-  schedule:
-    - cron: '37 13 * * *' # 10h37 em Brasília (UTC-3)
+  # PAUSADO 2026-12-28: schedule:
+  # PAUSADO 2026-12-28: - cron: '37 13 * * *' # 10h37 em Brasília (UTC-3)
   workflow_dispatch:
     inputs:
       data:
